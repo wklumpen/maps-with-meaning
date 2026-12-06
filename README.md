@@ -5,8 +5,9 @@ a little JavaScript; no build step.
 
 | Path | What it is |
 |---|---|
-| `/` | Instant redirect to the cartography page on klumpentown.com (until the portfolio moves here) |
-| `/strategists/` | Campaign mapping landing page, linked from the ad on *The Strategists* |
+| `/` | Practice home: pitch, the two ways in (campaign maps, portfolio), selected work, about, contact |
+| `/strategists/` | Campaign mapping page, linked from the ad on *The Strategists*. General campaign services, with Alberta's new ridings as one use case |
+| `/palettes/` | TEMPORARY palette samples; delete once a palette is chosen |
 | `404.html` | Not-found page; sends misheard URLs (`/Strategists`, `/strategist`, `/strategy`…) to `/strategists/` |
 
 Every link and asset path is relative, so the site works both at
@@ -15,25 +16,28 @@ Every link and asset path is relative, so the site works both at
 ## Files
 
 ```
-index.html                 root redirect
+index.html                 practice home
+img/                       home page images (placeholders for now)
 404.html                   not-found page with the misheard-URL catcher
 .nojekyll                  serve files as-is (no Jekyll)
 assets/
+  site.css                 all styles for every page; palette at the top
+  site.js                  GoatCounter analytics, shared by every page
   favicon.svg
-  contours.svg             hero background motif
+  contours.svg             hero motif (used as a mask, so it takes the palette)
   fonts/                   Source Serif 4 (SIL OFL, see OFL.txt), self-hosted
 strategists/
-  index.html               the landing page
-  style.css                all styles; the accent colour is --accent at the top
-  main.js                  ?src= capture, GoatCounter, AJAX form submit
+  index.html               the campaign page
+  form.js                  ?src= capture and AJAX inquiry form
   img/                     hero and sample images (placeholders for now)
+palettes/                  TEMPORARY palette samples
 ```
 
 ## Preview locally
 
 ```sh
 python3 -m http.server 8000
-# open http://localhost:8000/strategists/
+# open http://localhost:8000/ and http://localhost:8000/strategists/
 ```
 
 GoatCounter ignores `localhost`, so local visits aren't counted.
@@ -98,12 +102,12 @@ The free plan allows 50 submissions a month, which should cover a launch.
 
 To use Web3Forms instead: set `action` to `https://api.web3forms.com/submit`,
 add `<input type="hidden" name="access_key" value="ACCESS_KEY">`, and rename the
-honeypot field from `_gotcha` to `botcheck` (in the HTML and in `main.js`).
+honeypot field from `_gotcha` to `botcheck` (in the HTML and in `form.js`).
 
 ## Analytics (GoatCounter)
 
 1. Sign up at goatcounter.com and pick a code, e.g. `mapswithmeaning`.
-2. Set `GOATCOUNTER_CODE` at the top of `strategists/main.js` to that code.
+2. Set `GOATCOUNTER_CODE` at the top of `assets/site.js` to that code.
 
 Analytics stay off while the placeholder is in place. GoatCounter sets no
 cookies, so no consent banner is needed. What gets counted:
@@ -113,23 +117,29 @@ cookies, so no consent banner is needed. What gets counted:
   `mapswithmeaning.ca/strategists?src=strategists-ep42`.
 - A form submission, as an event at `inquiry-submitted/<src>`.
 
-Only the landing page is tracked: the root redirect leaves before a count could
-be sent.
 
 ## Images
 
-Replace the placeholders in `strategists/img/`. They are 3:2 (1200 × 800); if
+Replace the placeholders in `img/` (home page) and `strategists/img/`. They are 3:2 (1200 × 800); if
 yours differ, update `width` and `height` on the `<img>` tags so the layout
 doesn't jump while they load. JPEG or WebP around 1600 px wide is plenty.
 When you change a file name, update the `src` and write `alt` text that says
 what the map shows.
 
-## Accent colour
+## Palette
 
-`--accent` at the top of `strategists/style.css` drives buttons, links, the
-flagship card and the step numbers. If you change it, keep white text on it at
-4.5:1 contrast or better (or change `--accent-ink`). The placeholder images and
-the favicon have the current teal written into them; they'll be replaced anyway.
+Every colour is a variable at the top of `assets/site.css`, including the
+contour and boundary motifs. `--accent` drives buttons, links, the flagship card
+and the step numbers; keep `--accent-ink` on it at 4.5:1 contrast or better.
+
+Three sample palettes are live for now: survey red (the default), atlas cobalt
+and night map. Compare them at `/palettes/`, or add `?palette=survey`, `atlas`
+or `night` to any page. Once one is chosen:
+
+1. Make the chosen block the `:root` block in `assets/site.css` and delete the others.
+2. Delete the `TEMPORARY palette preview` script from the `<head>` of
+   `index.html` and `strategists/index.html`.
+3. Delete `palettes/`.
 
 ## Placeholders to fill
 
@@ -137,21 +147,23 @@ Search the repo for `PLACEHOLDER` to find each one.
 
 | Placeholder | Where | Notes |
 |---|---|---|
-| `KLUMPENTOWN_CARTOGRAPHY_URL` | `index.html` (meta refresh, canonical, script, link) | Filled with `https://klumpentown.com/maps`, where the domain forwards today. Confirm. |
+| `KLUMPENTOWN_CARTOGRAPHY_URL` | `index.html`, portfolio links | Filled with `https://klumpentown.com/maps`, where the domain forwards today. Confirm. |
 | `FORM_ENDPOINT` | `strategists/index.html`, form `action` | Formspree endpoint. Until set, the form shows a "not connected" message. |
-| `GOATCOUNTER_CODE` | `strategists/main.js`, line 6 | GoatCounter site code. |
-| `CONTACT_EMAIL` | `strategists/index.html`, footer (`href` and text) | The form's error message reuses it. |
+| `GOATCOUNTER_CODE` | `assets/site.js`, line 5 | GoatCounter site code. |
+| `CONTACT_EMAIL` | `index.html` (contact section, footer) and `strategists/index.html` (footer) | `href` and text. The form's error message reuses the footer link. |
 | `PRICE_PROFILE` | `strategists/index.html`, offer cards | "from $X", before GST |
 | `PRICE_WALL` | same | |
 | `PRICE_TURF` | same | |
 | `PRICE_TARGETING` | same | |
 | `PRICE_KEEPSAKE` | same | |
-| `TURNAROUND` | `strategists/index.html` (hero headline, "How it works") and `strategists/main.js` (success message) | "about a week" delivery, "48 hours" to quote |
+| `TURNAROUND` | `strategists/index.html` (headline, "Short timelines", "How it works") and `strategists/form.js` (success message) | "about a week" delivery, "48 hours" to quote |
 | `HERO_IMAGE` | `strategists/img/hero-map.svg` | One example map |
 | `SAMPLE_IMAGES` | `strategists/img/sample-1.svg` to `sample-3.svg` | Each captioned "Demonstration map built from public data." |
+| `LANDER_HERO_IMAGE`, `LANDER_HERO_CAPTION` | `img/lander-hero.svg`, `index.html` | Your strongest map, with title and year |
+| `FEATURED_MAPS` | `img/feature-1.svg` to `feature-3.svg`, `index.html` | Three maps for "Selected work", with captions and alt text |
 
 ## Later
 
-- Move the portfolio to `/` in place of the redirect; add `/commissions/` or `/prints/`.
+- Move the portfolio here, under `/` or `/work/`; add `/commissions/` or `/prints/`.
 - Redirect old klumpentown.com portfolio URLs to their new homes.
 - Cut the Klumpentown cartography page down to a short blurb and a link here.
