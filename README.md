@@ -7,7 +7,7 @@ a little JavaScript; no build step.
 |---|---|
 | `/` | Practice home: pitch, the two ways in (campaign maps, portfolio), selected work, about, contact |
 | `/strategists/` | Campaign mapping page, linked from the ad on *The Strategists*. General campaign services, with Alberta's new ridings as one use case |
-| `/palettes/` | TEMPORARY palette samples; delete once a palette is chosen |
+| `/palettes/` | TEMPORARY palette and font samples; delete once both are chosen |
 | `404.html` | Not-found page; sends misheard URLs (`/Strategists`, `/strategist`, `/strategy`…) to `/strategists/` |
 
 Every link and asset path is relative, so the site works both at
@@ -21,16 +21,16 @@ img/                       home page images (placeholders for now)
 404.html                   not-found page with the misheard-URL catcher
 .nojekyll                  serve files as-is (no Jekyll)
 assets/
-  site.css                 all styles for every page; palette at the top
+  site.css                 all styles for every page; palette and type tokens at the top
   site.js                  GoatCounter analytics, shared by every page
   favicon.svg
   contours.svg             hero motif (used as a mask, so it takes the palette)
-  fonts/                   Source Serif 4 (SIL OFL, see OFL.txt), self-hosted
+  fonts/                   self-hosted fonts (SIL OFL, licences beside them)
 strategists/
   index.html               the campaign page
   form.js                  ?src= capture and AJAX inquiry form
   img/                     hero and sample images (placeholders for now)
-palettes/                  TEMPORARY palette samples
+palettes/                  TEMPORARY palette and font samples
 ```
 
 ## Preview locally
@@ -126,20 +126,33 @@ doesn't jump while they load. JPEG or WebP around 1600 px wide is plenty.
 When you change a file name, update the `src` and write `alt` text that says
 what the map shows.
 
-## Palette
+## Palette and fonts
 
 Every colour is a variable at the top of `assets/site.css`, including the
-contour and boundary motifs. `--accent` drives buttons, links, the flagship card
-and the step numbers; keep `--accent-ink` on it at 4.5:1 contrast or better.
+contour and boundary motifs. `--accent` is a fill (buttons, step markers,
+boundary rules, tags) with `--on-accent` for text on it. Golden yellow is too
+pale for text on white, so links, focus rings and form controls have their own
+variables (`--link`, `--link-line`, `--focus`, `--control`), all ink for now.
 
-Three sample palettes are live for now: survey red (the default), atlas cobalt
-and night map. Compare them at `/palettes/`, or add `?palette=survey`, `atlas`
-or `night` to any page. Once one is chosen:
+Fonts are tokens too: `--font-display` for headings, `--font-body` for the rest,
+with weight, width, tracking and size beside them.
 
-1. Make the chosen block the `:root` block in `assets/site.css` and delete the others.
-2. Delete the `TEMPORARY palette preview` script from the `<head>` of
-   `index.html` and `strategists/index.html`.
-3. Delete `palettes/`.
+On trial (compare at `/palettes/`, or add `?palette=` and `?fonts=` to any page):
+
+- Palettes: `gold` (default), `survey`, `atlas`
+- Fonts: `source` (default; Source Serif 4 + Source Sans 3), `news`
+  (Newsreader + Public Sans), `archivo` (Archivo, condensed headings)
+
+Once both are chosen:
+
+1. In `assets/site.css`, make the chosen palette and font blocks the `:root`
+   ones, and delete the others along with the unused `@font-face` rules.
+2. Delete the unused font files and their `OFL-*.txt` from `assets/fonts/`.
+3. Delete the `TEMPORARY preview switch` script from the `<head>` of
+   `index.html` and `strategists/index.html`, and add a
+   `<link rel="preload" … as="font" type="font/woff2" crossorigin>` for the
+   heading font in its place.
+4. Delete `palettes/`.
 
 ## Placeholders to fill
 

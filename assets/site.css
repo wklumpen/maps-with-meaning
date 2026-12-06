@@ -1,20 +1,81 @@
 /* Maps with Meaning. One stylesheet for every page. Mobile-first. */
 
+/* Fonts, self-hosted (SIL OFL; licences in fonts/). A face only downloads when
+   a page uses it. TEMPORARY: three pairings are on trial; delete the faces and
+   [data-fonts] blocks not chosen. */
+
 @font-face {
   font-family: "Source Serif 4";
   src: url("fonts/source-serif-4-latin-wght-normal.woff2") format("woff2");
-  font-weight: 200 900;
-  font-style: normal;
-  font-display: swap;
+  font-weight: 200 900; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("fonts/source-sans-3-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 900; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Newsreader";
+  src: url("fonts/newsreader-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 800; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Public Sans";
+  src: url("fonts/public-sans-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Archivo";
+  src: url("fonts/archivo-latin-wdth-wght-normal.woff2") format("woff2");
+  font-weight: 100 900; font-stretch: 62% 125%; font-style: normal; font-display: swap;
+}
+
+/* Type. Headings use --font-display, everything else --font-body. */
+
+:root,
+[data-fonts="source"] {
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --display-weight: 600;
+  --display-stretch: normal;
+  --display-tracking: -0.01em;
+  --body-size: 1.125rem;
+  --h1-max: 3.4rem;
+}
+[data-fonts="news"] {
+  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-body: "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --display-weight: 500;
+  --display-stretch: normal;
+  --display-tracking: -0.015em;
+  --body-size: 1.0625rem;
+  --h1-max: 3.8rem;
+}
+[data-fonts="archivo"] {
+  --font-display: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-body: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --display-weight: 700;
+  --display-stretch: 85%;
+  --display-tracking: -0.015em;
+  --body-size: 1.0625rem;
+  --h1-max: 3.6rem;
 }
 
 /* Palette. Every colour on the site comes from these variables, including the
-   contour and boundary motifs. --accent is the one to tune. */
+   contour and boundary motifs.
+   --accent is a fill (buttons, markers, rules), with --on-accent for text on it.
+   A light accent like gold is too pale for text on white, so links, focus rings
+   and form controls have their own variables. */
 
 :root,
-[data-palette="survey"] {
-  --accent: #c8102e;        /* survey red */
-  --accent-ink: #ffffff;    /* text on --accent; keep 4.5:1 contrast */
+[data-palette="gold"] {
+  --accent: #f2b705;           /* golden yellow */
+  --accent-strong: #dca600;    /* button hover */
+  --on-accent: #16191c;        /* 9.7:1 on --accent */
+  --link: #16191c;             /* links are ink, underlined in gold */
+  --link-line: #f2b705;
+  --focus: #16191c;
+  --control: #16191c;          /* ticked checkboxes and radios */
   --page: #ffffff;
   --page-alt: #f3f4f5;
   --card: #ffffff;
@@ -25,52 +86,36 @@
   --field-border: #8b9197;
   --error: #b3261e;
   --contour: rgb(22 25 28 / 0.07);
-  --boundary: rgb(200 16 46 / 0.55);
+  --boundary: #f2b705;
   --shadow: 0 14px 32px -22px rgb(22 25 28 / 0.5);
   color-scheme: light;
 }
 
-/* TEMPORARY: the two palettes below are samples. Delete the ones not chosen. */
+/* TEMPORARY: comparison palettes. Delete once the accent is settled. */
 
-[data-palette="atlas"] {
-  --accent: #2443c9;        /* cobalt */
-  --accent-ink: #ffffff;
-  --page: #ffffff;
-  --page-alt: #f1f3f6;
-  --card: #ffffff;
-  --ink: #121418;
-  --ink-2: #555c66;
-  --rule: #dde1e7;
-  --field: #ffffff;
-  --field-border: #868d97;
-  --error: #b3261e;
-  --contour: rgb(36 67 201 / 0.08);
-  --boundary: rgb(36 67 201 / 0.5);
-  --shadow: 0 14px 32px -22px rgb(18 20 24 / 0.5);
-  color-scheme: light;
+[data-palette="survey"] {
+  --accent: #c8102e;
+  --accent-strong: #a60d26;
+  --on-accent: #ffffff;
+  --link: #c8102e;
+  --link-line: currentColor;
+  --focus: #c8102e;
+  --control: #c8102e;
+  --boundary: rgb(200 16 46 / 0.55);
 }
 
-[data-palette="night"] {
-  --accent: #f0a634;        /* amber */
-  --accent-ink: #15191c;
-  --page: #15191c;
-  --page-alt: #1c2125;
-  --card: #22282c;
-  --ink: #ece9e2;
-  --ink-2: #a3a9ad;
-  --rule: #343b40;
-  --field: #0f1215;
-  --field-border: #5f676c;
-  --error: #ff8a80;
-  --contour: rgb(236 233 226 / 0.07);
-  --boundary: rgb(240 166 52 / 0.6);
-  --shadow: none;
-  color-scheme: dark;
+[data-palette="atlas"] {
+  --accent: #2443c9;
+  --accent-strong: #1c36a6;
+  --on-accent: #ffffff;
+  --link: #2443c9;
+  --link-line: currentColor;
+  --focus: #2443c9;
+  --control: #2443c9;
+  --boundary: rgb(36 67 201 / 0.5);
 }
 
 :root {
-  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
-  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --wrap: 68rem;
   --narrow: 40rem;
   --gap: clamp(1rem, 4vw, 2rem);
@@ -87,28 +132,35 @@ body {
   margin: 0;
   background: var(--page);
   color: var(--ink);
-  font: 1.0625rem/1.6 var(--sans);
+  font: var(--body-size)/1.6 var(--font-body);
 }
 
 img { display: block; max-width: 100%; height: auto; }
 
 h1, h2, h3 {
-  font-family: var(--serif);
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-stretch: var(--display-stretch);
+  letter-spacing: var(--display-tracking);
   line-height: 1.15;
   margin: 0 0 0.6em;
   text-wrap: balance;
 }
-h1 { font-size: clamp(2.1rem, 7vw, 3.4rem); letter-spacing: -0.01em; }
+h1 { font-size: clamp(2.1rem, 7vw, var(--h1-max)); line-height: 1.08; }
 h2 { font-size: clamp(1.6rem, 4.5vw, 2.2rem); }
 h3 { font-size: 1.25rem; }
 
 p { margin: 0 0 1em; }
 
-a { color: var(--accent); text-underline-offset: 0.15em; }
-a:hover { text-decoration-thickness: 2px; }
+a {
+  color: var(--link);
+  text-decoration-color: var(--link-line);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+}
+a:hover { text-decoration-thickness: 4px; }
 
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
 .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gap); }
 .narrow { max-width: calc(var(--narrow) + 2 * var(--gap)); }
@@ -128,13 +180,13 @@ a:hover { text-decoration-thickness: 2px; }
   min-height: 3.5rem;
 }
 .wordmark {
-  font-family: var(--serif); font-weight: 600; font-size: 1.15rem;
-  color: var(--ink); text-decoration: none; white-space: nowrap;
+  font-family: var(--font-display); font-weight: var(--display-weight); font-stretch: var(--display-stretch);
+  font-size: 1.2rem; color: var(--ink); text-decoration: none; white-space: nowrap;
 }
 .site-nav { display: flex; gap: 1.25rem; font-size: 0.95rem; }
 .site-nav a, .header-cta { font-weight: 600; white-space: nowrap; }
 .site-nav a { color: var(--ink); text-decoration: none; }
-.site-nav a:hover { color: var(--accent); }
+.site-nav a:hover { text-decoration: underline; text-decoration-color: var(--link-line); text-decoration-thickness: 3px; }
 @media (max-width: 30rem) { .site-nav .nav-optional { display: none; } }
 
 /* Hero. The contours are a mask, so they take the palette's --contour colour. */
@@ -169,12 +221,12 @@ figcaption { font-size: 0.85rem; color: var(--ink-2); margin-top: 0.5rem; }
 .button {
   display: inline-flex; align-items: center; justify-content: center;
   min-height: 3rem; padding: 0.7rem 1.4rem;
-  background: var(--accent); color: var(--accent-ink);
+  background: var(--accent); color: var(--on-accent);
   border: 0; border-radius: 3px;
-  font: 600 1.05rem/1.2 var(--sans);
+  font: 600 1.05rem/1.2 var(--font-body);
   text-decoration: none; cursor: pointer;
 }
-.button:hover { filter: brightness(1.1); }
+.button:hover { background: var(--accent-strong); }
 .button[disabled] { opacity: 0.6; cursor: progress; }
 .text-link { font-weight: 600; }
 
@@ -196,7 +248,7 @@ figcaption { font-size: 0.85rem; color: var(--ink-2); margin-top: 0.5rem; }
   border-left: 3px solid var(--accent);
   margin-bottom: 0.75rem;
 }
-.facts strong { font-family: var(--serif); font-size: 1.15rem; }
+.facts strong { font-family: var(--font-display); font-weight: var(--display-weight); font-stretch: var(--display-stretch); font-size: 1.15rem; }
 
 /* Use cases */
 
@@ -218,8 +270,11 @@ figcaption { font-size: 0.85rem; color: var(--ink-2); margin-top: 0.5rem; }
 .offer .price { margin-top: auto; color: var(--ink); font-weight: 600; }
 .offer-flagship { border-top: 4px solid var(--accent); }
 .offer .tag {
-  font-size: 0.85rem; font-weight: 600; color: var(--accent);
-  margin-bottom: 0.4rem;
+  align-self: flex-start;
+  font-size: 0.8rem; font-weight: 600; line-height: 1.2;
+  background: var(--accent); color: var(--on-accent);
+  padding: 0.25rem 0.5rem; border-radius: 2px;
+  margin-bottom: 0.75rem;
 }
 .fine { font-size: 0.9rem; color: var(--ink-2); }
 
@@ -243,10 +298,10 @@ figcaption { font-size: 0.85rem; color: var(--ink-2); margin-top: 0.5rem; }
 }
 .door a::after {
   content: "→"; position: absolute; right: 0.25rem; top: 1.5rem;
-  font: 600 1.5rem/1 var(--sans); color: var(--accent);
+  font: 600 1.5rem/1 var(--font-body); color: var(--link);
   transition: transform 0.15s;
 }
-.door a:hover h3 { color: var(--accent); }
+.door a:hover h3 { text-decoration: underline; text-decoration-color: var(--link-line); text-decoration-thickness: 3px; text-underline-offset: 0.18em; }
 .door a:hover::after { transform: translateX(4px); }
 .door h3 { margin-bottom: 0.35rem; }
 .door p { color: var(--ink-2); margin: 0; }
@@ -268,9 +323,9 @@ figcaption { font-size: 0.85rem; color: var(--ink-2); margin-top: 0.5rem; }
   content: counter(step);
   position: absolute; left: 0; top: -0.15rem;
   width: 2.25rem; height: 2.25rem; border-radius: 50%;
-  border: 2px solid var(--accent); color: var(--accent);
+  background: var(--accent); color: var(--on-accent);
   display: grid; place-items: center;
-  font: 600 1.1rem/1 var(--serif);
+  font: 700 1.05rem/1 var(--font-body);
 }
 .steps h3 { margin-bottom: 0.25rem; }
 .steps p { color: var(--ink-2); }
@@ -298,16 +353,16 @@ figcaption { font-size: 0.85rem; color: var(--ink-2); margin-top: 0.5rem; }
 input[type="text"], input[type="email"], input[type="tel"], select, textarea {
   width: 100%; min-height: 3rem;
   padding: 0.6rem 0.75rem;
-  font: 1rem/1.4 var(--sans); /* 16px keeps iOS from zooming in on focus */
+  font: 1rem/1.4 var(--font-body); /* 16px keeps iOS from zooming in on focus */
   color: var(--ink); background: var(--field);
   border: 1px solid var(--field-border); border-radius: 3px;
 }
 textarea { resize: vertical; }
-input:focus-visible, select:focus-visible, textarea:focus-visible { outline-offset: 0; border-color: var(--accent); }
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline-offset: 0; border-color: var(--focus); }
 
 .choices { display: grid; gap: 0.25rem; }
 .choices label { display: flex; align-items: center; gap: 0.6rem; min-height: 2.5rem; cursor: pointer; }
-.choices input { width: 1.2rem; height: 1.2rem; margin: 0; accent-color: var(--accent); flex: none; }
+.choices input { width: 1.2rem; height: 1.2rem; margin: 0; accent-color: var(--control); flex: none; }
 @media (min-width: 40rem) { .choices { grid-template-columns: 1fr 1fr; column-gap: 1.5rem; } }
 
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
@@ -326,5 +381,5 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline-offs
   font-size: 0.95rem; color: var(--ink-2);
 }
 .site-footer p { margin: 0 0 0.4rem; }
-.lockup a { font-family: var(--serif); font-weight: 600; color: var(--ink); text-decoration: none; }
+.lockup a { font-family: var(--font-display); font-weight: var(--display-weight); font-stretch: var(--display-stretch); color: var(--ink); text-decoration: none; }
 .lockup a:hover { text-decoration: underline; }
