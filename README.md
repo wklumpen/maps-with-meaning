@@ -150,8 +150,9 @@ Search the repo for `PLACEHOLDER` to find each one.
 | `CONTACT_EMAIL` | `index.html` (contact section, footer) and `strategists/index.html` (footer) | `href` and text. The form's error message reuses the footer link. |
 | `PRICE_PROFILE` | `strategists/index.html`, offer cards | "from $X", before GST |
 | `PRICE_WALL` | same | |
-| `PRICE_TURF` | same | |
-| `PRICE_TARGETING` | same | |
+| `PRICE_SCORE` | same | |
+| `PRICE_ATLAS` | same | |
+| `PRICE_EDAY` | same | |
 | `PRICE_KEEPSAKE` | same | |
 | `TURNAROUND` | `strategists/index.html` ("Short timelines", "How it works", link-preview description) and `strategists/form.js` (success message) | "about a week" delivery, "48 hours" to quote |
 | `HERO_IMAGE` | `strategists/img/hero-map.svg` | One example map |
