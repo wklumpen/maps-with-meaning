@@ -149,7 +149,6 @@ a:hover { text-decoration-thickness: 4px; }
 .heard { font-size: 0.95rem; color: var(--ink-2); margin-bottom: 1.25rem; }
 .heard cite { font-style: italic; }
 .lede { font-size: 1.15rem; color: var(--ink-2); max-width: 34rem; }
-.h1-follow { display: block; margin-top: 0.15em; color: var(--ink-2); }
 .hero-offer {
   font-family: var(--font-display); font-weight: var(--display-weight);
   font-size: clamp(1.3rem, 3.6vw, 1.6rem); line-height: 1.3;
