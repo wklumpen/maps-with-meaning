@@ -153,7 +153,7 @@ Search the repo for `PLACEHOLDER` to find each one.
 | `PRICE_TURF` | same | |
 | `PRICE_TARGETING` | same | |
 | `PRICE_KEEPSAKE` | same | |
-| `TURNAROUND` | `strategists/index.html` (headline, "Short timelines", "How it works") and `strategists/form.js` (success message) | "about a week" delivery, "48 hours" to quote |
+| `TURNAROUND` | `strategists/index.html` (line under the headline, "Short timelines", "How it works") and `strategists/form.js` (success message) | "about a week" delivery, "48 hours" to quote |
 | `HERO_IMAGE` | `strategists/img/hero-map.svg` | One example map |
 | `SAMPLE_IMAGES` | `strategists/img/sample-1.svg` to `sample-3.svg` | Each captioned "Demonstration map built from public data." |
 | `LANDER_HERO_IMAGE`, `LANDER_HERO_CAPTION` | `img/lander-hero.svg`, `index.html` | Your strongest map, with title and year |
