@@ -7,7 +7,6 @@ a little JavaScript; no build step.
 |---|---|
 | `/` | Practice home: pitch, the two ways in (campaign maps, portfolio), selected work, about, contact |
 | `/strategists/` | Campaign mapping page, linked from the ad on *The Strategists*. General campaign services, with Alberta's new ridings as one use case |
-| `/palettes/` | TEMPORARY palette and font samples; delete once both are chosen |
 | `404.html` | Not-found page; sends misheard URLs (`/Strategists`, `/strategist`, `/strategy`…) to `/strategists/` |
 
 Every link and asset path is relative, so the site works both at
@@ -21,7 +20,7 @@ img/                       home page images (placeholders for now)
 404.html                   not-found page with the misheard-URL catcher
 .nojekyll                  serve files as-is (no Jekyll)
 assets/
-  site.css                 all styles for every page; palette and type tokens at the top
+  site.css                 all styles for every page; colour and type tokens at the top
   site.js                  GoatCounter analytics, shared by every page
   favicon.svg
   contours.svg             hero motif (used as a mask, so it takes the palette)
@@ -30,7 +29,6 @@ strategists/
   index.html               the campaign page
   form.js                  ?src= capture and AJAX inquiry form
   img/                     hero and sample images (placeholders for now)
-palettes/                  TEMPORARY palette and font samples
 ```
 
 ## Preview locally
@@ -129,30 +127,16 @@ what the map shows.
 ## Palette and fonts
 
 Every colour is a variable at the top of `assets/site.css`, including the
-contour and boundary motifs. `--accent` is a fill (buttons, step markers,
-boundary rules, tags) with `--on-accent` for text on it. Golden yellow is too
-pale for text on white, so links, focus rings and form controls have their own
-variables (`--link`, `--link-line`, `--focus`, `--control`), all ink for now.
+contour and boundary motifs. `--accent` (golden yellow) is a fill: buttons,
+step markers, boundary rules and tags, with `--on-accent` for text on it. Gold
+is too pale for text on white, so links, focus rings and form controls have
+their own variables (`--link`, `--link-line`, `--focus`, `--control`), all ink
+for now: links are ink with a gold underline. If you change the accent, check
+`--on-accent` on it at 4.5:1 contrast or better.
 
-Fonts are tokens too: `--font-display` for headings, `--font-body` for the rest,
-with weight, width, tracking and size beside them.
-
-On trial (compare at `/palettes/`, or add `?palette=` and `?fonts=` to any page):
-
-- Palettes: `gold` (default), `survey`, `atlas`
-- Fonts: `source` (default; Source Serif 4 + Source Sans 3), `news`
-  (Newsreader + Public Sans), `archivo` (Archivo, condensed headings)
-
-Once both are chosen:
-
-1. In `assets/site.css`, make the chosen palette and font blocks the `:root`
-   ones, and delete the others along with the unused `@font-face` rules.
-2. Delete the unused font files and their `OFL-*.txt` from `assets/fonts/`.
-3. Delete the `TEMPORARY preview switch` script from the `<head>` of
-   `index.html` and `strategists/index.html`, and add a
-   `<link rel="preload" … as="font" type="font/woff2" crossorigin>` for the
-   heading font in its place.
-4. Delete `palettes/`.
+Headings are Newsreader and body text is Public Sans, both self-hosted under
+`assets/fonts/` (SIL Open Font Licence). `--font-display`, `--font-body` and the
+weight, tracking and size tokens beside them are the knobs.
 
 ## Placeholders to fill
 

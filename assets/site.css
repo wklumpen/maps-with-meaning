@@ -1,19 +1,7 @@
 /* Maps with Meaning. One stylesheet for every page. Mobile-first. */
 
-/* Fonts, self-hosted (SIL OFL; licences in fonts/). A face only downloads when
-   a page uses it. TEMPORARY: three pairings are on trial; delete the faces and
-   [data-fonts] blocks not chosen. */
+/* Fonts, self-hosted (SIL OFL; licences in fonts/). */
 
-@font-face {
-  font-family: "Source Serif 4";
-  src: url("fonts/source-serif-4-latin-wght-normal.woff2") format("woff2");
-  font-weight: 200 900; font-style: normal; font-display: swap;
-}
-@font-face {
-  font-family: "Source Sans 3";
-  src: url("fonts/source-sans-3-latin-wght-normal.woff2") format("woff2");
-  font-weight: 200 900; font-style: normal; font-display: swap;
-}
 @font-face {
   font-family: "Newsreader";
   src: url("fonts/newsreader-latin-wght-normal.woff2") format("woff2");
@@ -24,25 +12,10 @@
   src: url("fonts/public-sans-latin-wght-normal.woff2") format("woff2");
   font-weight: 100 900; font-style: normal; font-display: swap;
 }
-@font-face {
-  font-family: "Archivo";
-  src: url("fonts/archivo-latin-wdth-wght-normal.woff2") format("woff2");
-  font-weight: 100 900; font-stretch: 62% 125%; font-style: normal; font-display: swap;
-}
 
 /* Type. Headings use --font-display, everything else --font-body. */
 
-:root,
-[data-fonts="source"] {
-  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
-  --font-body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  --display-weight: 600;
-  --display-stretch: normal;
-  --display-tracking: -0.01em;
-  --body-size: 1.125rem;
-  --h1-max: 3.4rem;
-}
-[data-fonts="news"] {
+:root {
   --font-display: "Newsreader", Georgia, "Times New Roman", serif;
   --font-body: "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --display-weight: 500;
@@ -51,15 +24,6 @@
   --body-size: 1.0625rem;
   --h1-max: 3.8rem;
 }
-[data-fonts="archivo"] {
-  --font-display: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  --font-body: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  --display-weight: 700;
-  --display-stretch: 85%;
-  --display-tracking: -0.015em;
-  --body-size: 1.0625rem;
-  --h1-max: 3.6rem;
-}
 
 /* Palette. Every colour on the site comes from these variables, including the
    contour and boundary motifs.
@@ -67,8 +31,7 @@
    A light accent like gold is too pale for text on white, so links, focus rings
    and form controls have their own variables. */
 
-:root,
-[data-palette="gold"] {
+:root {
   --accent: #f2b705;           /* golden yellow */
   --accent-strong: #dca600;    /* button hover */
   --on-accent: #16191c;        /* 9.7:1 on --accent */
@@ -89,30 +52,6 @@
   --boundary: #f2b705;
   --shadow: 0 14px 32px -22px rgb(22 25 28 / 0.5);
   color-scheme: light;
-}
-
-/* TEMPORARY: comparison palettes. Delete once the accent is settled. */
-
-[data-palette="survey"] {
-  --accent: #c8102e;
-  --accent-strong: #a60d26;
-  --on-accent: #ffffff;
-  --link: #c8102e;
-  --link-line: currentColor;
-  --focus: #c8102e;
-  --control: #c8102e;
-  --boundary: rgb(200 16 46 / 0.55);
-}
-
-[data-palette="atlas"] {
-  --accent: #2443c9;
-  --accent-strong: #1c36a6;
-  --on-accent: #ffffff;
-  --link: #2443c9;
-  --link-line: currentColor;
-  --focus: #2443c9;
-  --control: #2443c9;
-  --boundary: rgb(36 67 201 / 0.5);
 }
 
 :root {
