@@ -154,7 +154,7 @@ Search the repo for `PLACEHOLDER` to find each one.
 | `PRICE_ATLAS` | same | |
 | `PRICE_EDAY` | same | |
 | `PRICE_KEEPSAKE` | same | |
-| `TURNAROUND` | `strategists/index.html` ("Short timelines", "How it works", link-preview description) and `strategists/form.js` (success message) | "about a week" delivery, "48 hours" to quote |
+| `TURNAROUND` | `strategists/index.html` ("How it works", step 2) and `strategists/form.js` (success message) | "48 hours" to quote. Delivery time is set per quote. |
 | `HERO_IMAGE` | `strategists/img/hero-map.svg` | One example map |
 | `SAMPLE_IMAGES` | `strategists/img/sample-1.svg` to `sample-3.svg` | Each captioned "Demonstration map built from public data." |
 | `LANDER_HERO_IMAGE`, `LANDER_HERO_CAPTION` | `img/lander-hero.svg`, `index.html` | Your strongest map, with title and year |
