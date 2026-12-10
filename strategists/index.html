@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="../assets/site.css">
   <link rel="preload" href="../assets/fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <script src="../assets/site.js" defer></script>
-  <script src="form.js" defer></script>
+  <script src="../assets/form.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -188,8 +188,8 @@
         <h2 id="inquire-h">Tell me about your race</h2>
         <p class="confidential"><strong>Confidential.</strong> Everything you send stays between us. I don't name clients, and I don't share who's been asking.</p>
 
-        <form class="inquiry" id="inquiry" action="FORM_ENDPOINT" method="POST">
-          <input type="hidden" name="src" id="src" value="strategists-direct">
+        <form class="inquiry" id="inquiry" action="FORM_ENDPOINT" method="POST" data-sent="Thanks, that's sent. I'll reply within 48 hours with a scope and a quote.">
+          <input type="hidden" name="src" value="strategists-direct">
           <input type="hidden" name="_subject" value="New campaign map inquiry">
           <div class="hp" aria-hidden="true">
             <label>Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
@@ -267,7 +267,7 @@
   <footer class="site-footer">
     <div class="wrap">
       <p class="lockup"><a href="https://klumpentown.com">Maps with Meaning · a Klumpentown Consulting practice</a></p>
-      <p><a href="mailto:CONTACT_EMAIL">CONTACT_EMAIL</a></p>
+      <p><a href="#inquire">Contact</a></p>
       <p>Prices before GST.</p>
     </div>
   </footer>

@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="assets/site.css">
   <link rel="preload" href="assets/fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <script src="assets/site.js" defer></script>
+  <script src="assets/form.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -149,7 +150,31 @@
     <section class="section section-alt" id="contact" aria-labelledby="contact-h">
       <div class="wrap narrow">
         <h2 id="contact-h">Have a map in mind?</h2>
-        <p>Email me at <a href="mailto:CONTACT_EMAIL">CONTACT_EMAIL</a>. Running a campaign? <a href="strategists/#inquire">Use the campaign inquiry form.</a></p>
+        <p>Tell me what the map is for and I'll get back to you. Running a campaign? <a href="strategists/#inquire">Use the campaign inquiry form.</a></p>
+
+        <form class="inquiry" action="FORM_ENDPOINT" method="POST" data-sent="Thanks, that's sent. I'll be in touch.">
+          <input type="hidden" name="src" value="home">
+          <input type="hidden" name="_subject" value="New map inquiry">
+          <div class="hp" aria-hidden="true">
+            <label>Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
+          </div>
+
+          <div class="field">
+            <label for="c-name">Name</label>
+            <input id="c-name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="c-email">Email</label>
+            <input id="c-email" name="email" type="email" autocomplete="email" inputmode="email" required>
+          </div>
+          <div class="field">
+            <label for="c-notes">What's the map for?</label>
+            <textarea id="c-notes" name="notes" rows="5" required></textarea>
+          </div>
+
+          <button class="button" type="submit">Send</button>
+          <p class="form-status" role="status" aria-live="polite" tabindex="-1"></p>
+        </form>
       </div>
     </section>
   </main>
@@ -157,7 +182,7 @@
   <footer class="site-footer">
     <div class="wrap">
       <p class="lockup"><a href="https://klumpentown.com">Maps with Meaning · a Klumpentown Consulting practice</a></p>
-      <p><a href="mailto:CONTACT_EMAIL">CONTACT_EMAIL</a></p>
+      <p><a href="#contact">Contact</a></p>
     </div>
   </footer>
 </body>
