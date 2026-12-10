@@ -5,7 +5,8 @@ a little JavaScript; no build step.
 
 | Path | What it is |
 |---|---|
-| `/` | Practice home: pitch, the two ways in (campaign maps, portfolio), selected work, about, contact |
+| `/` | Practice home: pitch, a grid of every map, campaign maps and commissions, about, contact |
+| `/maps/<slug>/` | One page per map: the image, the write-up, and links to prints, the how-I-made-it post on klumpentown.com, and campaign maps where they fit. `/maps/` itself sends visitors to the grid on the home page |
 | `/strategists/` | Campaign mapping page, linked from the ad on *The Strategists*. General campaign services, with Alberta's new ridings as one use case |
 | `404.html` | Not-found page; sends misheard URLs (`/Strategists`, `/strategist`, `/strategy`…) to `/strategists/` |
 
@@ -16,7 +17,9 @@ Every link and asset path is relative, so the site works both at
 
 ```
 index.html                 practice home
-img/                       home page images (placeholders for now)
+img/maps/                  one WebP per map, used by the home grid and the map's page
+maps/<slug>/index.html     map pages
+maps/index.html            redirect to the home page grid
 404.html                   not-found page with the misheard-URL catcher
 .nojekyll                  serve files as-is (no Jekyll)
 assets/
@@ -116,9 +119,27 @@ cookies, so no consent banner is needed. What gets counted:
 - A form submission, as an event at `inquiry-submitted/<src>`.
 
 
+## Maps
+
+Each map has one image, `img/maps/<slug>.webp`, at most 1600 px on its longest
+side with metadata stripped. The home grid crops it to a square; the map's own
+page shows it whole. Show a detail crop rather than the whole sellable map, and
+keep full-resolution files off the site.
+
+To add a map:
+
+1. Export the image as WebP, 1600 px or less, into `img/maps/`.
+2. Copy a page in `maps/` to `maps/<slug>/index.html` and change the title,
+   description, image `src`, `width`, `height`, `alt`, year, write-up and links.
+3. Add its tile to the `.tiles` list in `index.html`, newest first.
+4. Fix the previous and next links in the pages on either side of it.
+
+The maps and their write-ups were copied from klumpentown.com/maps, which is
+unchanged for now.
+
 ## Images
 
-Replace the placeholders in `img/` (home page) and `strategists/img/`. They are 3:2 (1200 × 800); if
+Replace the placeholders in `strategists/img/`. They are 3:2 (1200 × 800); if
 yours differ, update `width` and `height` on the `<img>` tags so the layout
 doesn't jump while they load. JPEG or WebP around 1600 px wide is plenty.
 When you change a file name, update the `src` and write `alt` text that says
@@ -144,10 +165,9 @@ Search the repo for `PLACEHOLDER` to find each one.
 
 | Placeholder | Where | Notes |
 |---|---|---|
-| `KLUMPENTOWN_CARTOGRAPHY_URL` | `index.html`, portfolio links | Filled with `https://klumpentown.com/maps`, where the domain forwards today. Confirm. |
 | `FORM_ENDPOINT` | `strategists/index.html`, form `action` | Formspree endpoint. Until set, the form shows a "not connected" message. |
 | `GOATCOUNTER_CODE` | `assets/site.js`, line 5 | GoatCounter site code. |
-| `CONTACT_EMAIL` | `index.html` (contact section, footer) and `strategists/index.html` (footer) | `href` and text. The form's error message reuses the footer link. |
+| `CONTACT_EMAIL` | `index.html` (contact section, footer), `strategists/index.html` and every `maps/<slug>/index.html` (footer) | `href` and text. The form's error message reuses the footer link. |
 | `PRICE_PROFILE` | `strategists/index.html`, offer cards | "from $X", before GST |
 | `PRICE_WALL` | same | |
 | `PRICE_ANALYTICS` | same | |
@@ -157,11 +177,10 @@ Search the repo for `PLACEHOLDER` to find each one.
 | `TURNAROUND` | `strategists/index.html` ("How it works", step 2) and `strategists/form.js` (success message) | "48 hours" to quote. Delivery time is set per quote. |
 | `HERO_IMAGE` | `strategists/img/hero-map.svg` | One example map |
 | `SAMPLE_IMAGES` | `strategists/img/sample-1.svg` to `sample-3.svg` | Each captioned "Demonstration map built from public data." |
-| `LANDER_HERO_IMAGE`, `LANDER_HERO_CAPTION` | `img/lander-hero.svg`, `index.html` | Your strongest map, with title and year |
-| `FEATURED_MAPS` | `img/feature-1.svg` to `feature-3.svg`, `index.html` | Three maps for "Selected work", with captions and alt text |
 
 ## Later
 
-- Move the portfolio here, under `/` or `/work/`; add `/commissions/` or `/prints/`.
+- Add the Alberta ridings maps.
+- Larger crops (about 1600 px) for the maps that are now around 700 px.
 - Redirect old klumpentown.com portfolio URLs to their new homes.
 - Cut the Klumpentown cartography page down to a short blurb and a link here.
