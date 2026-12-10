@@ -1,7 +1,6 @@
 // Maps with Meaning: shared script for every page. Optional: pages work without it.
 
-// PLACEHOLDER: GOATCOUNTER_CODE — the "code" part of https://CODE.goatcounter.com.
-// Analytics stay off until this is set.
+// GoatCounter site code. Analytics stay off until this is set.
 const GOATCOUNTER_CODE = "GOATCOUNTER_CODE";
 
 // Analytics: GoatCounter, no cookies. Page views are counted by path, with

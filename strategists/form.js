@@ -8,7 +8,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const status = document.getElementById("form-status");
   const button = form.querySelector('button[type="submit"]');
 
-  // Where the visitor came from: ?src=… if present (e.g. ?src=strategists-ep42),
+  // Where the visitor came from: ?src=… if present,
   // otherwise the field keeps its default, "strategists-direct".
   const raw = new URLSearchParams(location.search).get("src") || "";
   const src = raw.toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 60);
@@ -54,7 +54,6 @@ document.addEventListener("DOMContentLoaded", () => {
       });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       form.classList.add("is-sent");
-      // PLACEHOLDER: TURNAROUND — keep "48 hours" in step with "How it works".
       show("Thanks, that's sent. I'll reply within 48 hours with a scope and a quote.", false);
       if (window.mwmTrack) window.mwmTrack(`inquiry-submitted/${form.elements.src.value}`, "Inquiry form submitted");
     } catch (err) {

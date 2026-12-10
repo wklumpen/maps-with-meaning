@@ -20,7 +20,11 @@
   <header class="site-header">
     <div class="wrap header-row">
       <a class="wordmark" href="../">Maps with Meaning</a>
-      <a class="header-cta" href="#inquire">Request a quote</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="../#maps">Maps</a>
+        <a href="./" aria-current="page">Campaign maps</a>
+        <a class="nav-optional" href="../#contact">Contact</a>
+      </nav>
     </div>
   </header>
 
@@ -39,7 +43,6 @@
           </p>
         </div>
         <figure class="hero-figure">
-          <!-- PLACEHOLDER: HERO_IMAGE — swap img/hero-map.svg for a real example map -->
           <img src="img/hero-map.svg" width="1200" height="800" alt="Example riding map with poll areas and the boundary outlined">
           <figcaption>Demonstration map built from public data.</figcaption>
         </figure>
@@ -63,38 +66,32 @@
             <p class="tag">Start here</p>
             <h3>Riding or ward profile with past results</h3>
             <p>A map and short profile of your riding or ward: its edges, neighbourhoods and population, with past results by poll. When the boundaries have moved, I estimate the old results on the new lines, so you're not guessing on ground you've never run on.</p>
-            <!-- PLACEHOLDER: PRICE_PROFILE -->
             <p class="price">from $X</p>
           </li>
           <li class="offer">
             <h3>Canvass atlas</h3>
             <p>Your turf in walkable zones, organized by neighbourhood with every house clearly marked, one per page and ready for the binder. Add a tracker spreadsheet volunteers fill in as they knock, and I'll send progress updates. <a href="#binder-h">Why a binder?</a></p>
-            <!-- PLACEHOLDER: PRICE_ATLAS -->
             <p class="price">from $X</p>
           </li>
           <li class="offer">
             <h3>Election-day map</h3>
             <p>Every polling station on one big map, for the room on election day. Stick your scrutineers to it, flag problems as they're reported, and see the whole field at once.</p>
-            <!-- PLACEHOLDER: PRICE_EDAY -->
             <p class="price">from $X</p>
           </li>
           <li class="offer">
             <h3>Wall and event map</h3>
             <p>The big one. Your riding or ward with its communities, transit and landmarks, made for the office wall and for the candidate to point at, with conviction, while talking to a room.</p>
-            <!-- PLACEHOLDER: PRICE_WALL -->
             <p class="price">from $X</p>
           </li>
           <li class="offer">
             <h3>Analytics to back it up</h3>
             <p>A support score for every small census area in your riding, ward or city: how friendly it's likely to be, from past results and census demographics. Plan the canvass with it, then read the polls against it on election night.</p>
-            <!-- PLACEHOLDER: PRICE_ANALYTICS -->
             <p class="price">from $X</p>
           </li>
           <li class="offer">
             <p class="tag">Premium</p>
             <h3>Hand-crafted keepsake map</h3>
             <p>A one-of-a-kind piece made to be framed, for the candidate, the team or election night.</p>
-            <!-- PLACEHOLDER: PRICE_KEEPSAKE -->
             <p class="price">from $X</p>
           </li>
         </ul>
@@ -131,7 +128,6 @@
     <section class="section" aria-labelledby="how-h">
       <div class="wrap narrow">
         <h2 id="how-h">How it works</h2>
-        <!-- PLACEHOLDER: TURNAROUND — 48 hours for a quote (also in form.js) -->
         <ol class="steps">
           <li>
             <h3>Tell me about your race</h3>
@@ -152,7 +148,6 @@
     <section class="section section-alt" aria-labelledby="samples-h">
       <div class="wrap">
         <h2 id="samples-h">Sample work</h2>
-        <!-- PLACEHOLDER: SAMPLE_IMAGES — swap img/sample-1.svg, sample-2.svg, sample-3.svg and their alt text -->
         <div class="samples">
           <figure>
             <img src="img/sample-1.svg" width="1200" height="800" loading="lazy" alt="Sample map 1">
@@ -193,7 +188,6 @@
         <h2 id="inquire-h">Tell me about your race</h2>
         <p class="confidential"><strong>Confidential.</strong> Everything you send stays between us. I don't name clients, and I don't share who's been asking.</p>
 
-        <!-- PLACEHOLDER: FORM_ENDPOINT — the form's action is the only form setting. See README. -->
         <form class="inquiry" id="inquiry" action="FORM_ENDPOINT" method="POST">
           <input type="hidden" name="src" id="src" value="strategists-direct">
           <input type="hidden" name="_subject" value="New campaign map inquiry">
@@ -273,7 +267,6 @@
   <footer class="site-footer">
     <div class="wrap">
       <p class="lockup"><a href="https://klumpentown.com">Maps with Meaning · a Klumpentown Consulting practice</a></p>
-      <!-- PLACEHOLDER: CONTACT_EMAIL (href and text; the form error message reuses this link) -->
       <p><a href="mailto:CONTACT_EMAIL">CONTACT_EMAIL</a></p>
       <p>Prices before GST.</p>
     </div>
