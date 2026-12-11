@@ -199,11 +199,6 @@ figcaption { font-size: 0.85rem; color: var(--ink-2); margin-top: 0.5rem; }
 }
 .facts strong { font-family: var(--font-display); font-weight: var(--display-weight); font-stretch: var(--display-stretch); font-size: 1.15rem; }
 
-/* Use cases */
-
-.cases h3 { margin-top: 2rem; }
-.cases h2 + h3 { margin-top: 0; }
-
 /* Offers */
 
 .offers {
@@ -278,13 +273,6 @@ figcaption { font-size: 0.85rem; color: var(--ink-2); margin-top: 0.5rem; }
 }
 .steps h3 { margin-bottom: 0.25rem; }
 .steps p { color: var(--ink-2); }
-
-/* Samples and featured maps */
-
-.samples { display: grid; gap: 1.5rem; margin-top: 1.5rem; }
-.samples figure { margin: 0; }
-.samples img { border: 1px solid var(--rule); }
-@media (min-width: 48rem) { .samples { grid-template-columns: repeat(3, 1fr); } }
 
 /* Map grid on the home page. Square crops of each map; the map page shows it whole. */
 
