@@ -1,7 +1,7 @@
 // Maps with Meaning: shared script for every page. Optional: pages work without it.
 
 // GoatCounter site code. Analytics stay off until this is set.
-const GOATCOUNTER_CODE = "GOATCOUNTER_CODE";
+const GOATCOUNTER_CODE = "mapswithmeaning";
 
 // Analytics: GoatCounter, no cookies. Page views are counted by path, with
 // ?src= kept and every other query parameter dropped.
